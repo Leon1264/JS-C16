@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Palindrome App.</h1>
+    <form action="" onsubmit="checkPalindrome()" name="myForm">
+        <label for="" >Enter a word or sdentence to check: </label>
+        <input type="text" id="palindrome">
+        <input type="submit" value="submit">
+        <p id="demo"></p>
+    </form>
+    
+    <script>
+
+        function checkPalindrom(){
+            var myStr = document.forms["myForm"]["palindrome"].value
+            var input = myStr.replace(/[^A-Z0-9]/ig,"").toLowerCase()
+            var reversedInput = input.split('').reverse().join('')
+            if (input == reversedInput){
+                document.getElementById("demo").innerHTML = myStr + " ,is a palindrome"
+            }
+            else{
+                document.getElementById("demo").innerHTML = myStr + " ,is not a palindrome"
+            }
+        }
+        
+        
+    </script>
+</body>
+</html>
